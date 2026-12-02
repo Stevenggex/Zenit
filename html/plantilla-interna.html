@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Zenit — Plantilla de página interna y formularios.">
+    <title>ZENIT - Página Interna</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/img/logo/zenit-logo-oscuro.svg">
+    <link rel="stylesheet" href="../css/normalize.css">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/forms.css">
+</head>
+<body class="internal-page">
+
+    <header class="navbar">
+        <a href="index.html" class="brand-logo" aria-label="Ir al inicio de Zenit">
+            <div class="logo-crop">
+                <img src="../assets/img/logo/zenit-logo-oscuro.svg" alt="Isotipo Zenit" class="brand-icon">
+            </div>
+        </a>
+
+        <nav class="desktop-nav" aria-label="Navegación principal">
+            <ul>
+                <li><a href="index.html#contacto">Contacto</a></li>
+                <li><a href="index.html#about">Sobre el sistema</a></li>
+                <li><a href="index.html#servicios">Servicios</a></li>
+                <li><a href="index.html#precios">Precios</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+        </nav>
+
+        <div class="nav-right">
+            <a href="login.html" class="nav-link">Login</a>
+            <a href="index.html" class="btn-demo">Inicio</a>
+        </div>
+    </header>
+
+    <main class="internal-main">
+        <section class="form-card" aria-labelledby="form-title">
+            <div class="form-card__header">
+                <span class="section-tag">MÓDULO ZENIT</span>
+                <h1 id="form-title" class="form-card__title">Formulario de Ejemplo</h1>
+                <div class="title-underline"></div>
+                <p class="form-card__subtitle">
+                    Plantilla base para HU16, HU17 y HU18 usando únicamente HTML5 y CSS3.
+                </p>
+            </div>
+
+            <form class="form-stack" action="#" method="post">
+
+                <!-- Input Text -->
+                <div class="form-group">
+                    <label for="nombre" class="form-label">
+                        Nombre completo <span class="form-label__required" aria-hidden="true">*</span>
+                    </label>
+                    <input
+                        type="text"
+                        id="nombre"
+                        name="nombre"
+                        class="form-control"
+                        placeholder=" "
+                        minlength="3"
+                        required
+                    >
+                    <p class="form-hint">Ingresa al menos 3 caracteres.</p>
+                    <p class="form-error">El nombre debe tener mínimo 3 caracteres.</p>
+                </div>
+
+                <!-- Input Email -->
+                <div class="form-group">
+                    <label for="email" class="form-label">
+                        Correo corporativo <span class="form-label__required" aria-hidden="true">*</span>
+                    </label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        class="form-control"
+                        placeholder=" "
+                        required
+                    >
+                    <p class="form-hint">Ejemplo: analista@empresa.com</p>
+                    <p class="form-error">Ingresa un correo electrónico válido.</p>
+                </div>
+
+                <!-- Input Tel -->
+                <div class="form-group">
+                    <label for="telefono" class="form-label">Teléfono de contacto</label>
+                    <input
+                        type="tel"
+                        id="telefono"
+                        name="telefono"
+                        class="form-control"
+                        placeholder=" "
+                        pattern="[0-9]{10}"
+                    >
+                    <p class="form-hint">10 dígitos numéricos (opcional).</p>
+                    <p class="form-error">Debe contener exactamente 10 dígitos.</p>
+                </div>
+
+                <!-- Input Password -->
+                <div class="form-group">
+                    <label for="password" class="form-label">
+                        Contraseña <span class="form-label__required" aria-hidden="true">*</span>
+                    </label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        class="form-control"
+                        placeholder=" "
+                        minlength="8"
+                        required
+                    >
+                    <p class="form-hint">Mínimo 8 caracteres.</p>
+                    <p class="form-error">La contraseña debe tener al menos 8 caracteres.</p>
+                </div>
+
+                <!-- Select -->
+                <div class="form-group">
+                    <label for="rol" class="form-label">Perfil de usuario</label>
+                    <select id="rol" name="rol" class="form-control" required>
+                        <option value="" selected disabled>Selecciona una opción...</option>
+                        <option value="admin">Administrador de Seguridad</option>
+                        <option value="auditor">Auditor</option>
+                    </select>
+                </div>
+
+                <!-- Textarea -->
+                <div class="form-group">
+                    <label for="detalle" class="form-label">Descripción del activo</label>
+                    <textarea
+                        id="detalle"
+                        name="detalle"
+                        class="form-control"
+                        placeholder=" "
+                    ></textarea>
+                </div>
+
+                <!-- Radio -->
+                <div class="form-group">
+                    <span class="form-label">Nivel de criticidad</span>
+                    <label class="form-check">
+                        <input type="radio" name="criticidad" value="alta" class="form-check__input" checked>
+                        <span class="form-check__label">Alta (Infraestructura crítica)</span>
+                    </label>
+                    <label class="form-check">
+                        <input type="radio" name="criticidad" value="media" class="form-check__input">
+                        <span class="form-check__label">Media (Operación interna)</span>
+                    </label>
+                </div>
+
+                <!-- Checkbox -->
+                <div class="form-group">
+                    <label class="form-check">
+                        <input type="checkbox" name="acepto" class="form-check__input" required>
+                        <span class="form-check__label">Acepto las políticas de seguridad y privacidad</span>
+                    </label>
+                </div>
+
+                <!-- Campo Deshabilitado -->
+                <div class="form-group">
+                    <label for="codigo-org" class="form-label">Código de organización</label>
+                    <input type="text" id="codigo-org" class="form-control" value="ZENIT-ORG-01" disabled>
+                </div>
+
+                <!-- Botones -->
+                <div class="form-actions">
+                    <button type="submit" class="btn btn--primary btn--full">Continuar</button>
+                    <button type="button" class="btn btn--secondary btn--full">Cancelar</button>
+                </div>
+
+                <!-- Enlace de acción -->
+                <div class="form-footer-links">
+                    <a href="#" class="action-link">¿Necesitas ayuda para ingresar?</a>
+                </div>
+
+            </form>
+        </section>
+    </main>
+
+    <footer class="footer-main">
+        <div class="footer-container">
+            <div class="footer-brand" id="sobre-nosotros">
+                <a href="index.html" class="brand-logo footer-logo" aria-label="Ir al inicio de Zenit">
+                    <div class="logo-crop">
+                        <img src="assets/img/logo/zenit-logo-oscuro.svg" alt="Isotipo Zenit" class="brand-icon">
+                    </div>
+                </a>
+                <p class="footer-brand-text">Ayudamos a las empresas a comprender y gestionar sus activos y riesgos de ciberseguridad.</p>
+            </div>
+
+            <nav class="footer-links-grid" aria-label="Enlaces del pie de página">
+                <div class="footer-col">
+                    <h3>Servicios</h3>
+                    <ul>
+                        <li><a href="index.html#servicios">Gestión de Activos</a></li>
+                        <li><a href="index.html#servicios">Evaluación de Riesgos</a></li>
+                        <li><a href="index.html#servicios">Reportes PDF</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Empresa</h3>
+                    <ul>
+                        <li><a href="index.html#about">Sobre el sistema</a></li>
+                        <li><a href="index.html#contacto">Contacto</a></li>
+                        <li><a href="#">Preguntas Frecuentes</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="#">Política de Privacidad</a></li>
+                        <li><a href="#">Términos de Servicio</a></li>
+                        <li><a href="#">Aviso Legal</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Síguenos</h3>
+                    <ul>
+                        <li><a href="#">LinkedIn</a></li>
+                        <li><a href="#">Twitter</a></li>
+                        <li><a href="#">GitHub</a></li>
+                    </ul>
+                </div>
+            </nav>
+
+            <hr class="footer-divider">
+
+            <div class="footer-bottom">
+                <p>© 2026 Zenit. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

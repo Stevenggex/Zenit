@@ -1,0 +1,353 @@
+:root {
+  --form-error: #f87171;
+  --form-error-border: #ef4444;
+  --form-error-bg: rgba(239, 68, 68, 0.12);
+
+  --form-success: #4ade80;
+  --form-success-border: #22c55e;
+  --form-success-bg: rgba(34, 197, 94, 0.12);
+
+  --form-disabled-bg: rgba(30, 37, 56, 0.6);
+  --form-control-height: 46px; /* >= 44px táctil requerido */
+}
+
+body.light-mode {
+  --form-error: #dc2626;
+  --form-error-border: #dc2626;
+  --form-error-bg: #fef2f2;
+
+  --form-success: #15803d;
+  --form-success-border: #16a34a;
+  --form-success-bg: #f0fdf4;
+
+  --form-disabled-bg: #f1f5f9;
+}
+
+/* --------------------------------------------------------------------------
+   ZEN-82: LAYOUT DE PÁGINA INTERNA (Header existente + Contenedor + Footer)
+   -------------------------------------------------------------------------- */
+.internal-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.internal-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 2rem var(--page-padding, 1.25rem);
+}
+
+.form-card {
+  width: 100%;
+  max-width: 480px; /* Rango 400px - 520px */
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem 1.25rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+body.light-mode .form-card {
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+}
+
+.form-card--wide {
+  max-width: 520px;
+}
+
+.form-card__header {
+  margin-bottom: 1.5rem;
+}
+
+.form-card__title {
+  font-size: var(--fs-section-h2, 1.5rem);
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.25;
+}
+
+.form-card__subtitle {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-top: 0.4rem;
+}
+
+@media (min-width: 768px) {
+  .internal-main {
+    padding: 3rem var(--page-padding, 2rem);
+  }
+  .form-card {
+    padding: 2.25rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .internal-main {
+    padding: 3.5rem var(--page-padding, 2.5rem);
+  }
+}
+
+@media (min-width: 1440px) {
+  .internal-main {
+    padding: 4rem var(--page-padding, 2.5rem);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   ZEN-79: ESTILOS BASE DE CAMPOS (input, select, textarea, checkbox, radio)
+   -------------------------------------------------------------------------- */
+.form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  width: 100%;
+}
+
+.form-label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.form-label__required {
+  color: var(--form-error);
+  margin-left: 2px;
+}
+
+.form-control {
+  width: 100%;
+  min-height: var(--form-control-height);
+  padding: 0.65rem 0.9rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  background-color: var(--bg-dark);
+  border: 1.5px solid var(--border-card);
+  border-radius: var(--radius-md);
+  transition: border-color var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.form-control::placeholder {
+  color: var(--text-muted);
+  opacity: 0.75;
+}
+
+textarea.form-control {
+  min-height: 110px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+select.form-control {
+  cursor: pointer;
+}
+
+/* Checkbox y Radio clicables */
+.form-check {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 36px;
+  cursor: pointer;
+}
+
+.form-check__input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--blue-accent);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.form-check__label {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  user-select: none;
+}
+
+/* Mensajes de ayuda y error */
+.form-hint {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.form-error {
+  display: none;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--form-error);
+}
+
+.form-error::before {
+  content: "⚠";
+  font-size: 0.9rem;
+  line-height: 1;
+}
+
+/* --------------------------------------------------------------------------
+   ZEN-81: ESTADOS SOLO CON CSS (:focus-visible, :invalid, :valid, :disabled)
+   -------------------------------------------------------------------------- */
+.form-control:focus-visible,
+.form-check__input:focus-visible,
+.btn:focus-visible,
+.action-link:focus-visible {
+  outline: 2px solid var(--blue-highlight);
+  outline-offset: 2px;
+}
+
+/* Error tras interacción (sin marcar campos vacíos al cargar la página) */
+.form-control:not(:placeholder-shown):invalid,
+.form-control:user-invalid {
+  border-color: var(--form-error-border);
+  background-color: var(--form-error-bg);
+}
+
+.form-control:not(:placeholder-shown):invalid ~ .form-error,
+.form-control:user-invalid ~ .form-error {
+  display: flex;
+}
+
+.form-control:not(:placeholder-shown):invalid ~ .form-hint,
+.form-control:user-invalid ~ .form-hint {
+  display: none;
+}
+
+/* Éxito tras interacción (solo si no está vacío y es válido) */
+.form-control:not(:placeholder-shown):valid {
+  border-color: var(--form-success-border);
+  background-color: var(--form-success-bg);
+}
+
+/* Deshabilitado */
+.form-control:disabled,
+.form-check__input:disabled {
+  background-color: var(--form-disabled-bg);
+  color: var(--text-muted);
+  border-color: var(--border-subtle);
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.form-check__input:disabled + .form-check__label {
+  color: var(--text-muted);
+  cursor: not-allowed;
+}
+
+/* --------------------------------------------------------------------------
+   ZEN-80: BOTONES Y ENLACES DE ACCIÓN
+   -------------------------------------------------------------------------- */
+.form-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+@media (min-width: 768px) {
+  .form-actions--row {
+    flex-direction: row;
+    justify-content: flex-end;
+  }
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: var(--form-control-height);
+  padding: 0.75rem 1.25rem;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  border-radius: var(--radius-md);
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast),
+    box-shadow var(--transition-fast), transform var(--transition-fast);
+}
+
+.btn--full {
+  width: 100%;
+}
+
+/* Botón Primario (alineado a .btn-blue) */
+.btn--primary {
+  background-color: var(--blue-accent);
+  color: #ffffff;
+  box-shadow: 0 4px 12px var(--blue-glow);
+}
+
+.btn--primary:hover:not(:disabled) {
+  background-color: var(--blue-accent-hover);
+  box-shadow: 0 6px 18px var(--blue-glow);
+  transform: translateY(-1px);
+}
+
+/* Botón Secundario (alineado a .btn-outline) */
+.btn--secondary {
+  background-color: var(--bg-dark);
+  color: var(--blue-highlight);
+  border-color: var(--border-card);
+}
+
+body.light-mode .btn--secondary {
+  background-color: #ffffff;
+}
+
+.btn--secondary:hover:not(:disabled) {
+  background-color: var(--bg-card-hover);
+  border-color: var(--blue-highlight);
+  transform: translateY(-1px);
+}
+
+/* Botón Deshabilitado */
+.btn:disabled {
+  background-color: var(--form-disabled-bg);
+  color: var(--text-muted);
+  border-color: var(--border-subtle);
+  box-shadow: none;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Enlace de Acción */
+.action-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--blue-highlight);
+  border-radius: var(--radius-sm);
+}
+
+.action-link:hover {
+  text-decoration: underline;
+}
+
+.form-footer-links {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  margin-top: 0.5rem;
+  text-align: center;
+}

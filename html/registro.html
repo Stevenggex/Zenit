@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Zenit — Registro de cuenta.">
+    <title>Crear cuenta | ZENIT</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/img/logo/zenit-logo-oscuro.svg">
+    <link rel="stylesheet" href="../css/normalize.css">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/forms.css">
+</head>
+<body class="internal-page">
+    <header class="navbar">
+        <a href="../index.html" class="brand-logo" aria-label="Ir al inicio de Zenit">
+            <div class="logo-crop">
+                <img src="../assets/img/logo/zenit-logo-oscuro.svg" alt="Isotipo Zenit" class="brand-icon">
+            </div>
+        </a>
+
+        <nav class="desktop-nav" aria-label="Navegación principal">
+            <ul>
+                <li><a href="../index.html#contacto">Contacto</a></li>
+                <li><a href="../index.html#about">Sobre el sistema</a></li>
+                <li><a href="../index.html#servicios">Servicios</a></li>
+                <li><a href="../index.html#precios">Precios</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+        </nav>
+
+        <div class="nav-right">
+            <a href="login.html" class="nav-link">Login</a>
+            <a href="../index.html" class="btn-demo">Inicio</a>
+        </div>
+    </header>
+
+    <main class="internal-main">
+        <section class="form-card form-card--wide" aria-labelledby="form-title">
+            <div class="form-card__header">
+                <span class="section-tag">ÚNETE A ZENIT</span>
+                <h1 id="form-title" class="form-card__title">Crear una cuenta</h1>
+                <div class="title-underline"></div>
+                <p class="form-card__subtitle">Completa tus datos para registrar tu empresa y comenzar a gestionar sus riesgos de ciberseguridad.</p>
+            </div>
+
+            <form class="form-stack" action="#" method="post">
+                <fieldset>
+                    <legend>Datos personales</legend>
+
+                    <div class="form-group">
+                        <label for="nombre-completo" class="form-label">
+                            Nombre completo <span class="form-label__required" aria-hidden="true">*</span>
+                        </label>
+                        <input type="text" id="nombre-completo" name="nombre_completo" class="form-control"
+                            placeholder=" " minlength="3" autocomplete="name" required
+                            aria-describedby="nombre-hint nombre-error">
+                        <p class="form-hint" id="nombre-hint">Escribe tu nombre y apellido (mínimo 3 caracteres).</p>
+                        <p class="form-error" id="nombre-error">Ingresa tu nombre completo; debe tener al menos 3 caracteres.</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="correo" class="form-label">
+                            Correo electrónico <span class="form-label__required" aria-hidden="true">*</span>
+                        </label>
+                        <input type="email" id="correo" name="correo" class="form-control"
+                            placeholder=" " autocomplete="email" required
+                            aria-describedby="correo-hint correo-error">
+                        <p class="form-hint" id="correo-hint">Utiliza un correo al que tengas acceso.</p>
+                        <p class="form-error" id="correo-error">Ingresa una dirección de correo electrónico válida.</p>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Datos de la empresa</legend>
+
+                    <div class="form-group">
+                        <label for="empresa" class="form-label">
+                            Nombre de la empresa <span class="form-label__required" aria-hidden="true">*</span>
+                        </label>
+                        <input type="text" id="empresa" name="empresa" class="form-control"
+                            placeholder=" " minlength="2" autocomplete="organization" required
+                            aria-describedby="empresa-hint empresa-error">
+                        <p class="form-hint" id="empresa-hint">Ingresa el nombre de tu organización.</p>
+                        <p class="form-error" id="empresa-error">El nombre de la empresa debe tener al menos 2 caracteres.</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tamano-empresa" class="form-label">
+                            Tamaño de la empresa <span class="form-label__required" aria-hidden="true">*</span>
+                        </label>
+                        <select id="tamano-empresa" name="tamano_empresa" class="form-control" required>
+                            <option value="" selected disabled>Selecciona una opción...</option>
+                            <option value="1-10">1 a 10 empleados</option>
+                            <option value="11-50">11 a 50 empleados</option>
+                            <option value="51-200">51 a 200 empleados</option>
+                            <option value="201-500">201 a 500 empleados</option>
+                            <option value="501+">Más de 500 empleados</option>
+                        </select>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Seguridad de la cuenta</legend>
+
+                    <div class="form-group">
+                        <label for="contrasena" class="form-label">
+                            Contraseña <span class="form-label__required" aria-hidden="true">*</span>
+                        </label>
+                        <input type="password" id="contrasena" name="contrasena" class="form-control"
+                            placeholder=" " minlength="8" autocomplete="new-password" required
+                            aria-describedby="contrasena-hint contrasena-error">
+                        <p class="form-hint" id="contrasena-hint">Debe contener al menos 8 caracteres. Evita usar una contraseña fácil de adivinar.</p>
+                        <p class="form-error" id="contrasena-error">La contraseña debe tener al menos 8 caracteres.</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmar-contrasena" class="form-label">
+                            Confirmar contraseña <span class="form-label__required" aria-hidden="true">*</span>
+                        </label>
+                        <input type="password" id="confirmar-contrasena" name="confirmar_contrasena" class="form-control"
+                            placeholder=" " minlength="8" autocomplete="new-password" required
+                            aria-describedby="confirmar-hint confirmar-error">
+                        <p class="form-hint" id="confirmar-hint">Vuelve a escribir la contraseña.</p>
+                        <p class="form-error" id="confirmar-error">La confirmación debe tener al menos 8 caracteres. La coincidencia con la contraseña se verificará cuando exista validación de servidor o JavaScript.</p>
+                    </div>
+                </fieldset>
+
+                <div class="form-group">
+                    <label class="form-check">
+                        <input type="checkbox" id="terminos" name="acepta_terminos" class="form-check__input" required>
+                        <span class="form-check__label">Acepto los términos y condiciones y la política de privacidad <span class="form-label__required" aria-hidden="true">*</span></span>
+                    </label>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn--primary btn--full">Crear cuenta</button>
+                    <a href="login.html" class="btn btn--secondary btn--full">Ya tengo una cuenta</a>
+                </div>
+
+                <div class="form-footer-links">
+                    <a href="login.html" class="action-link">Volver al inicio de sesión</a>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer class="footer-main">
+        <div class="footer-container">
+            <div class="footer-brand" id="sobre-nosotros">
+                <a href="../index.html" class="brand-logo footer-logo" aria-label="Ir al inicio de Zenit">
+                    <div class="logo-crop">
+                        <img src="../assets/img/logo/zenit-logo-oscuro.svg" alt="Isotipo Zenit" class="brand-icon">
+                    </div>
+                </a>
+                <p class="footer-brand-text">Ayudamos a las empresas a comprender y gestionar sus activos y riesgos de ciberseguridad.</p>
+            </div>
+
+            <nav class="footer-links-grid" aria-label="Enlaces del pie de página">
+                <div class="footer-col">
+                    <h3>Servicios</h3>
+                    <ul>
+                        <li><a href="../index.html#servicios">Gestión de Activos</a></li>
+                        <li><a href="../index.html#servicios">Evaluación de Riesgos</a></li>
+                        <li><a href="../index.html#servicios">Reportes PDF</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Empresa</h3>
+                    <ul>
+                        <li><a href="../index.html#about">Sobre el sistema</a></li>
+                        <li><a href="../index.html#contacto">Contacto</a></li>
+                        <li><a href="#">Preguntas Frecuentes</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="#">Política de Privacidad</a></li>
+                        <li><a href="#">Términos de Servicio</a></li>
+                        <li><a href="#">Aviso Legal</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Síguenos</h3>
+                    <ul>
+                        <li><a href="#">LinkedIn</a></li>
+                        <li><a href="#">Twitter</a></li>
+                        <li><a href="#">GitHub</a></li>
+                    </ul>
+                </div>
+            </nav>
+
+            <hr class="footer-divider">
+
+            <div class="footer-bottom">
+                <p>© 2026 Zenit. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

@@ -351,3 +351,31 @@ body.light-mode .btn--secondary {
   margin-top: 0.5rem;
   text-align: center;
 }
+
+/* --------------------------------------------------------------------------
+   HU15: INICIO DE SESIÓN (login.html)
+   -------------------------------------------------------------------------- */
+.auth-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.auth-options .form-check {
+  min-height: 44px;
+}
+
+.auth-options .action-link {
+  margin-left: auto;
+}
+
+.auth-switch {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.auth-switch .action-link {
+  margin-left: 0.25rem;
+}
